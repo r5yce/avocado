@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join me on Avocado</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font: 17px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+         background: #000; color: #fff; }
+  main { max-width: 360px; padding: 32px 24px; text-align: center; }
+  h1 { font-size: 28px; font-weight: 700; margin: 0 0 8px; }
+  p { color: rgba(255,255,255,.7); margin: 0 0 24px; }
+  a.button { display: block; padding: 14px 20px; margin: 0 0 12px; border-radius: 999px; font-weight: 600;
+             text-decoration: none; color: #fff; background: rgba(255,255,255,.16);
+             -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  a.button.primary { background: #fff; color: #000; }
+  ol { text-align: left; color: rgba(255,255,255,.7); padding-left: 20px; margin: 24px 0 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Join me on Avocado</h1>
+  <p id="intro">Tap below to share a recipe folder with your friend.</p>
+  <div id="actions" class="hidden">
+    <a id="open" class="button primary" href="#">Open in Avocado</a>
+    <a id="get" class="button" href="#">Get Avocado</a>
+    <ol>
+      <li>No Avocado yet? Tap <strong>Get Avocado</strong> and install it.</li>
+      <li>Open Avocado once.</li>
+      <li>Come back to this page and tap <strong>Open in Avocado</strong>.</li>
+    </ol>
+  </div>
+  <p id="invalid" class="hidden">This invite link looks incomplete. Ask your friend to send a new one.</p>
+</main>
+<script>
+  // Fill in once the TestFlight public link exists.
+  const getAvocadoURL = "https://testflight.apple.com/join/REPLACE_ME";
+
+  const code = decodeURIComponent(location.hash.slice(1));
+  const valid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(code);
+  if (valid) {
+    const appLink = "avocado://join?code=" + encodeURIComponent(code);
+    document.getElementById("open").href = appLink;
+    document.getElementById("get").href = getAvocadoURL;
+    document.getElementById("actions").classList.remove("hidden");
+    // No automatic jump to the app: without Avocado installed, Safari would show an "invalid address" error.
+  } else {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("invalid").classList.remove("hidden");
+  }
+</script>
+</body>
+</html>
